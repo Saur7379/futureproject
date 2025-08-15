@@ -1,0 +1,251 @@
+/* styles/Header.css */
+@font-face {
+  font-family: 'Poppins';
+  src: url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+}
+
+.hr-header {
+  background: linear-gradient(90deg, #003366 0%, #00796b 100%);
+  color: #fff;
+  padding: 0.25rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  width: 100%;
+  transition: all 0.2s ease-in-out;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hr-logo {
+  flex-shrink: 0;
+}
+
+.hr-logo-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hr-logo-text:hover {
+  transform: scale(1.05);
+}
+
+.hr-nav {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  transition: all 0.3s ease-in-out;
+  z-index: 50;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+@media (min-width: 768px) {
+  .hr-nav {
+    display: flex;
+    align-items: center;
+    position: static;
+    background: transparent;
+    max-height: none;
+    opacity: 1;
+    overflow: visible;
+    box-shadow: none;
+  }
+}
+
+.hr-nav-menu-open {
+  max-height: 1000px;
+  opacity: 1;
+  padding: 0.5rem;
+}
+
+.hr-nav-content {
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .hr-nav-content {
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.hr-nav-item {
+  position: relative;
+  margin: 0 0.5rem;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .hr-nav-item {
+    padding: 0.25rem 0;
+  }
+}
+
+.hr-nav-item span {
+  position: relative;
+  z-index: 10;
+  color: #fff;
+}
+
+.hr-nav-item:hover span,
+.hr-nav-item.active span {
+  color: #bbdefb;
+}
+
+.hr-nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.125rem;
+  background: #bbdefb;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+  transform-origin: left;
+}
+
+.hr-nav-item:hover::after,
+.hr-nav-item.active::after {
+  transform: scaleX(1);
+}
+
+.hr-dropdown {
+  position: relative;
+}
+
+.hr-dropdown-button {
+  position: relative;
+  color: #fff;
+  margin: 0 0.5rem;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hr-dropdown-button {
+    padding: 0.25rem 0;
+  }
+}
+
+.hr-dropdown-button:hover,
+.hr-dropdown-button.active {
+  color: #bbdefb;
+  transform: scale(1.02);
+}
+
+.hr-dropdown-button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 0.125rem;
+  background: #bbdefb;
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+  transform-origin: left;
+}
+
+.hr-dropdown-button:hover::after,
+.hr-dropdown-button.active::after {
+  transform: scaleX(1);
+}
+
+.hr-dropdown-icon {
+  width: 1rem;
+  height: 1rem;
+  margin-left: 0.25rem;
+  transition: transform 0.2s ease;
+}
+
+.hr-dropdown-button:hover .hr-dropdown-icon {
+  transform: rotate(180deg);
+}
+
+.hr-dropdown-menu {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 12rem;
+  background: #fff;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-0.5rem);
+}
+
+.hr-dropdown-menu-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.hr-dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 1rem;
+  color: #1f2937;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.hr-dropdown-item:hover {
+  background: #e3f2fd;
+  color: #1976d2;
+  transform: translateX(0.25rem);
+}
+
+.hr-dropdown-item.rounded-t {
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.hr-dropdown-item.rounded-b {
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.hr-hamburger {
+  display: block;
+  color: #fff;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hr-hamburger:hover {
+  transform: scale(1.1);
+}
+
+@media (min-width: 768px) {
+  .hr-hamburger {
+    display: none;
+  }
+}
