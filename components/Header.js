@@ -53,7 +53,7 @@ const Header = () => {
   return (
     <header className="w-full h-[8vh] flex justify-between items-center px-4 shadow-md bg-white fixed top-0 z-50">
       <Link href="/" className="text-2xl font-bold text-blue-600">
-        This best Company
+        Future Company
       </Link>
 
       <button
